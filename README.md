@@ -24,11 +24,20 @@ ln -s ~/.agents/skills/concise ~/.claude/skills/concise
 ln -s ~/.agents/skills/concise ~/.codex/skills/concise
 ```
 
+Google Antigravity (Gemini) loads global skills from `~/.gemini/config/skills`. Link the whole shared skills directory once, not each skill:
+
+```bash
+mkdir -p ~/.gemini/config
+ln -s ~/.agents/skills ~/.gemini/config/skills
+```
+
 On Windows, use `mklink /J` to create a junction instead (run in `cmd`, no admin rights needed):
 
 ```bat
 mklink /J "%USERPROFILE%\.claude\skills\concise" "%USERPROFILE%\.agents\skills\concise"
 mklink /J "%USERPROFILE%\.codex\skills\concise"  "%USERPROFILE%\.agents\skills\concise"
+mkdir "%USERPROFILE%\.gemini\config"
+mklink /J "%USERPROFILE%\.gemini\config\skills" "%USERPROFILE%\.agents\skills"
 ```
 
 ## Usage
